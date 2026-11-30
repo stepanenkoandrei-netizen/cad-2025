@@ -1,0 +1,14 @@
+package ru.bsuedu.cad.lab;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import java.util.List;
+
+public class Application {
+    public static void main(String[] args) {
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        ProductProvider provider = context.getBean(ProductProvider.class);
+        Renderer renderer = context.getBean(Renderer.class);
+        renderer.render(provider.getProducts());
+    }
+}
